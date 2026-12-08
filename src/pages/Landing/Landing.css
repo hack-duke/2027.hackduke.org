@@ -211,8 +211,8 @@ html {
   margin: 0;
   padding: 0;
   display: grid;
-  /* five cards in one row */
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* six cards: two rows of three (six across can't fit "Sustainability" in a 1080px container) */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .track {
@@ -241,8 +241,8 @@ html {
   font-size: 16px;
 }
 
-/* Too narrow for five across: let the cards wrap */
-@media (max-width: 1000px) {
+/* Too narrow for three across: let the cards wrap */
+@media (max-width: 760px) {
   .tracks {
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   }

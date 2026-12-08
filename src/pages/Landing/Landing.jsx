@@ -34,7 +34,8 @@ const SHAPES = [
 const TRACKS = [
   { name: 'Education', blurb: 'Make learning more accessible, engaging, and effective.', color: '#3a70dc' },
   { name: 'Finance', blurb: 'Build tools that improve financial access and literacy.', color: '#f7af1c' },
-  { name: 'Health', blurb: 'Tackle challenges in care, wellness, and public health.', color: '#35c69b' },
+  { name: 'Hardware', blurb: 'Prototype physical devices, sensors, and embedded systems.', color: '#dc4a4a' },
+  { name: 'Healthcare', blurb: 'Tackle challenges in care, wellness, and public health.', color: '#35c69b' },
   { name: 'Interactive Media', blurb: 'Create games, experiences, and stories that move people.', color: '#c86acb' },
   { name: 'Sustainability', blurb: 'Design solutions for a healthier planet.', color: '#e58153' },
 ]
@@ -106,7 +107,7 @@ function Page() {
               ))}
             </ol>
 
-            <h2 className="block-title block-title--spaced">Five tracks</h2>
+            <h2 className="block-title block-title--spaced">Six tracks</h2>
             <p className="block-lead">Choose the problem space you want to build in.</p>
             <ul className="tracks">
               {TRACKS.map(({ name, blurb, color }) => (
