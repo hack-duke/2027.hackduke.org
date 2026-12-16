@@ -12,6 +12,26 @@ with the real content, and pass the exported art to `<Section bg={...}>`.
     Nav/               sticky nav
     sections/<Name>/   one owner each: <Name>.jsx, <Name>.css, bg, fg, other images
 
+## Who owns what
+
+| Folder | Owner |
+|---|---|
+| `Nav/` | Bryan |
+| `sections/Hero/` | Cody |
+| `sections/About/` | Vikhram |
+| `sections/Tracks/` | James |
+| `sections/Schedule/` | Ryan |
+| `sections/Speakers/` | Sophia |
+| `sections/Sponsors/` | Rally |
+| `sections/Faq/` | Sarah |
+| Shared files (`App.*`, `Section.*`, `layout.js`, `index.css`, `config/`) and PR review | Shaine |
+
+Branch off `dev`, open your PR into `dev`, and touch only your own folder. Never open a PR
+into `main`: `main` is the live site. If you need a shared file changed, ask Shaine.
+
+Each owner exports their own section's art from Figma (steps below) and makes their
+section work on phones (700px wide and under).
+
 ## Art that crosses a section line
 
 1. **It sits behind the text** (almost everything): do nothing. Export the section slice.
