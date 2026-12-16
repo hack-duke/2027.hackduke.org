@@ -1,7 +1,4 @@
-.home .hero-wordmark {
-  position: absolute;
-  inset: 25% 0 auto;
-  text-align: center;
-  font-size: min(calc(170 * var(--u)), 15cqw);
-  line-height: 1;
+/* Placeholder color. Remove once bg art is in. */
+#hero {
+  background: #1f5fd6;
 }

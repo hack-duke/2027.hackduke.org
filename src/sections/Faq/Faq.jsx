@@ -1,11 +1,12 @@
 import Section from '../../Section.jsx'
-import bg from './bg.svg' // stand-in: replace with the Figma export (bg.webp)
 import './Faq.css'
 
+// Placeholder: a colored block with the section name. Replace with the real
+// content, and pass bg={...} (and fg={...} if needed) once the art is exported.
 function Faq() {
   return (
-    <Section id="faq" bg={bg}>
-      <h2 className="section-title faq-title">FAQ</h2>
+    <Section id="faq">
+      <h2 className="section-placeholder">FAQ</h2>
     </Section>
   )
 }

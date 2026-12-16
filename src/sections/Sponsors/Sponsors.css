@@ -1,6 +1,4 @@
-@media (min-width: 701px) {
-  .sponsors-title {
-    left: calc(727 * var(--u));
-    top: calc((7800 - var(--y)) * var(--u));
-  }
+/* Placeholder color. Remove once bg art is in. */
+#sponsors {
+  background: #be185d;
 }

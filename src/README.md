@@ -2,6 +2,10 @@
 
 Run `npm run dev` and open the URL it prints.
 
+Right now every section is a placeholder: a solid color (set in `<Name>.css`) with its
+name in the middle (`.section-placeholder`). When you build your section, replace both
+with the real content, and pass the exported art to `<Section bg={...}>`.
+
     App.jsx/.css       lists the sections and holds page-wide styles. Already complete
     layout.js          where each section starts and how tall it is (Figma px)
     Section.jsx/.css   the three layers and scaling. Shared: change by team agreement

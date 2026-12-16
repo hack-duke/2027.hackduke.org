@@ -1,11 +1,12 @@
 import Section from '../../Section.jsx'
-import bg from './bg.svg' // stand-in: replace with the Figma export (bg.webp)
 import './Hero.css'
 
+// Placeholder: a colored block with the section name. Replace with the real
+// content, and pass bg={...} (and fg={...} if needed) once the art is exported.
 function Hero() {
   return (
-    <Section id="hero" bg={bg}>
-      <h1 className="hero-wordmark">HACKDUKE</h1>
+    <Section id="hero">
+      <h1 className="section-placeholder">Hero</h1>
     </Section>
   )
 }

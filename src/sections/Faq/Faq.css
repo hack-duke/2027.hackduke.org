@@ -1,6 +1,4 @@
-@media (min-width: 701px) {
-  .faq-title {
-    left: calc(136 * var(--u));
-    top: calc((8938 - var(--y)) * var(--u));
-  }
+/* Placeholder color. Remove once bg art is in. */
+#faq {
+  background: #374151;
 }
