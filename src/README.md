@@ -1,10 +1,10 @@
-# New site: how it fits together
+# How the site fits together
 
-Run `npm run dev` and open `/?new`. The normal URL still shows the temporary landing page.
+Run `npm run dev` and open the URL it prints.
 
+    App.jsx/.css       lists the sections and holds page-wide styles. Already complete
     layout.js          where each section starts and how tall it is (Figma px)
     Section.jsx/.css   the three layers and scaling. Shared: change by team agreement
-    Home.jsx           lists the sections. Already complete
     Nav/               sticky nav
     sections/<Name>/   one owner each: <Name>.jsx, <Name>.css, bg, fg, other images
 
