@@ -1,4 +1,7 @@
+/* Fonts are loaded in index.html. Weights available:
+   Inter   400 (body), 600 (buttons, emphasis), 700 (section titles)
+   Outfit  600 (nav links only) */
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
 }
