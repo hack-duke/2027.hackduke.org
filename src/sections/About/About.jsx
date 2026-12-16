@@ -1,10 +1,11 @@
 import Section from '../../Section.jsx'
 import './About.css'
+import bg from './bg.webp'
 
 
 function About() {
   return (
-    <Section id="about">
+    <Section id="about" bg={bg}>
       <h2 className="about-title">About</h2>
       <div className="about-card">
         <p className="about-body">
