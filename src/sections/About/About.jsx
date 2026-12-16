@@ -1,14 +1,21 @@
 import Section from '../../Section.jsx'
 import './About.css'
 
-// Placeholder: a colored block with the section name. Replace with the real
-// content, and pass bg={...} (and fg={...} if needed) once the art is exported.
+
 function About() {
   return (
     <Section id="about">
-      <h2 className="section-placeholder">About</h2>
+      <h2 className="about-title">About</h2>
+      <div className="about-card">
+        <p className="about-body">
+          HackDuke is Duke University's student-run hackathon. One weekend to
+          build something new, meet people from every corner of campus, and
+          learn by doing.
+        </p>
+      </div>
     </Section>
   )
 }
+
 
 export default About
