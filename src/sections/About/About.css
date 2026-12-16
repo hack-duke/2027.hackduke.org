@@ -2,3 +2,38 @@
 #about {
   background: #0a7a5a;
 }
+
+.about-title {
+  position: absolute;
+  left: calc(384 * var(--u));
+  top: calc((1374 - 1100) * var(--u));
+  margin: 0;
+  color: #fff;
+  font-size: calc(96 * var(--u));
+  font-weight: 700;
+  letter-spacing: calc(-1.92 * var(--u));
+  line-height: normal;
+  text-shadow: 0 calc(6 * var(--u)) calc(24 * var(--u)) #0d1a0d66;
+}
+
+.about-card {
+  position: absolute;
+  left: calc(705 * var(--u));
+  top: calc((1200 - 1100) * var(--u));
+  width: calc(740 * var(--u));
+  height: calc(305 * var(--u));
+  border-radius: calc(28 * var(--u));
+  background: #a2b241a1;
+  box-shadow: 0 calc(14 * var(--u)) calc(36 * var(--u)) #1a2e1447;
+}
+
+.about-body {
+  position: absolute;
+  left: calc(61 * var(--u));
+  top: calc(52 * var(--u));
+  width: calc(640 * var(--u));
+  margin: 0;
+  color: #fff;
+  font-size: calc(32 * var(--u));
+  line-height: 1.4;
+}
