@@ -1,0 +1,6 @@
+@media (min-width: 701px) {
+  .tracks-title {
+    left: calc(716 * var(--u));
+    top: calc((1866 - var(--y)) * var(--u));
+  }
+}

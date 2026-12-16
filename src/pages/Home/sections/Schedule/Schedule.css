@@ -1,0 +1,6 @@
+@media (min-width: 701px) {
+  .schedule-title {
+    left: calc(509 * var(--u));
+    top: calc((4756 - var(--y)) * var(--u));
+  }
+}

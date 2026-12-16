@@ -1,0 +1,6 @@
+@media (min-width: 701px) {
+  .sponsors-title {
+    left: calc(727 * var(--u));
+    top: calc((7800 - var(--y)) * var(--u));
+  }
+}

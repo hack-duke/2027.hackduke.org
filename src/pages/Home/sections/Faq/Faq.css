@@ -1,0 +1,6 @@
+@media (min-width: 701px) {
+  .faq-title {
+    left: calc(136 * var(--u));
+    top: calc((8938 - var(--y)) * var(--u));
+  }
+}

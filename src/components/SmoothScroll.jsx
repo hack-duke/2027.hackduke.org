@@ -12,7 +12,8 @@ function SmoothScroll({ children }) {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const lenis = new Lenis({ autoRaf: false })
+    // anchors: nav links like href="#tracks" scroll smoothly too
+    const lenis = new Lenis({ autoRaf: false, anchors: true })
     lenis.on('scroll', ScrollTrigger.update)
 
     const tick = (time) => lenis.raf(time * 1000)

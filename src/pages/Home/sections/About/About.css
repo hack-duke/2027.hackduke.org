@@ -1,0 +1,6 @@
+@media (min-width: 701px) {
+  .about-title {
+    left: calc(384 * var(--u));
+    top: calc((1374 - var(--y)) * var(--u));
+  }
+}

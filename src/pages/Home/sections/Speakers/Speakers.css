@@ -1,0 +1,6 @@
+@media (min-width: 701px) {
+  .speakers-title {
+    left: calc(700 * var(--u));
+    top: calc((6560 - var(--y)) * var(--u));
+  }
+}

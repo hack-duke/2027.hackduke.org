@@ -1,0 +1,7 @@
+.home .hero-wordmark {
+  position: absolute;
+  inset: 25% 0 auto;
+  text-align: center;
+  font-size: min(calc(170 * var(--u)), 15cqw);
+  line-height: 1;
+}

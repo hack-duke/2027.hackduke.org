@@ -1,0 +1,33 @@
+.home {
+  container-type: inline-size; /* makes 100cqw in Section.css mean "page width" */
+  overflow-x: clip;
+  color-scheme: light;
+  text-align: left;
+  letter-spacing: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #fff;
+}
+
+.home h1,
+.home h2,
+.home h3 {
+  margin: 0;
+  font-family: inherit;
+  letter-spacing: 0;
+  color: inherit;
+}
+
+/* Shared section heading */
+.home .section-title {
+  position: absolute;
+  font-size: max(32px, calc(96 * var(--u)));
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (max-width: 700px) {
+  .home .section-title {
+    inset: 24px 0 auto;
+    text-align: center;
+  }
+}
