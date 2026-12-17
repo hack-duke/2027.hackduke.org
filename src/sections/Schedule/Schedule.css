@@ -1,3 +1,18 @@
+@media (width > 700px) {
+  #schedule {
+    /* Center the artwork when navigating to #schedule, allowing for the nav. */
+    scroll-margin-top: calc(50svh + 22px - var(--h) * var(--u) / 2);
+  }
+
+  #schedule .section-ui {
+    /* The heading and card span 1455 design pixels. Scale only the UI. */
+    --u: min(100cqw / var(--view-w), (100svh - 88px) / 1455);
+    width: calc(var(--art-w) * var(--u));
+    height: calc(var(--h) * var(--u));
+    margin: auto;
+  }
+}
+
 .schedule-title {
   position: absolute;
   left: calc(510 * var(--u));
