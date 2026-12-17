@@ -1,4 +1,114 @@
-/* Placeholder color. Remove once bg art is in. */
-#speakers {
-  background: #0e7490;
+/* Section-local Figma px: Speakers starts at y = 6450, so top = (figmaY - 6450). */
+
+.speakers-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(90 * var(--u));
+  margin: 0;
+  color: #fff;
+  font-size: calc(96 * var(--u));
+  font-weight: 700;
+  letter-spacing: calc(-1.92 * var(--u));
+  line-height: normal;
+  text-align: center;
+  text-shadow: 0 calc(6 * var(--u)) calc(24 * var(--u)) #0d1a0d66;
+}
+
+/* Two cards on each side, leaving the middle of the art (the truck) clear. */
+.speakers-list {
+  position: absolute;
+  left: calc(60 * var(--u));
+  right: calc(60 * var(--u));
+  top: calc(330 * var(--u));
+  display: grid;
+  grid-template-columns:
+    repeat(2, calc(260 * var(--u)))
+    1fr
+    repeat(2, calc(260 * var(--u)));
+  gap: calc(24 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.speakers-card:nth-child(3) {
+  grid-column: 4;
+}
+
+.speakers-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: calc(380 * var(--u));
+  padding: calc(40 * var(--u)) calc(24 * var(--u));
+  box-sizing: border-box;
+  border-radius: calc(28 * var(--u));
+  background: #a2b241a1;
+  box-shadow: 0 calc(14 * var(--u)) calc(36 * var(--u)) #1a2e1447;
+  color: #fff;
+  text-align: center;
+}
+
+.speakers-photo {
+  display: grid;
+  place-items: center;
+  width: calc(170 * var(--u));
+  height: calc(170 * var(--u));
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff33;
+  font-size: calc(56 * var(--u));
+  font-weight: 700;
+}
+
+.speakers-name {
+  margin: calc(28 * var(--u)) 0 0;
+  font-size: calc(30 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.speakers-role {
+  margin: calc(8 * var(--u)) 0 0;
+  font-size: calc(22 * var(--u));
+  line-height: 1.3;
+  opacity: 0.9;
+}
+
+/* Phones: 2 x 2 grid. Must still end above calc(1282 * var(--u)). */
+@media (max-width: 700px) {
+  .speakers-title {
+    top: calc(40 * var(--u));
+  }
+
+  .speakers-list {
+    left: calc(80 * var(--u));
+    right: calc(80 * var(--u));
+    top: calc(220 * var(--u));
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(40 * var(--u));
+  }
+
+  .speakers-card:nth-child(3) {
+    grid-column: auto;
+  }
+
+  .speakers-card {
+    height: calc(440 * var(--u));
+  }
+
+  .speakers-photo {
+    width: calc(200 * var(--u));
+    height: calc(200 * var(--u));
+    font-size: calc(64 * var(--u));
+  }
+
+  .speakers-name {
+    font-size: calc(38 * var(--u));
+  }
+
+  .speakers-role {
+    font-size: calc(30 * var(--u));
+  }
 }
