@@ -1,8 +1,52 @@
-/* Keep the heading accessible until the schedule UI is added. */
 .schedule-title {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+  left: calc(510 * var(--u));
+  top: calc(255 * var(--u));
+  margin: 0;
+  color: white;
+  font-size: calc(96 * var(--u));
+  letter-spacing: -0.02em;
+}
+
+.schedule-card {
+  position: absolute;
+  left: calc(480 * var(--u));
+  top: calc(452 * var(--u));
+  width: calc(1062 * var(--u));
+  height: calc(1258 * var(--u));
+  box-sizing: border-box;
+  padding: calc(50 * var(--u)) calc(90 * var(--u)) calc(50 * var(--u)) calc(76 * var(--u));
+  border-radius: calc(28 * var(--u));
+  background: rgb(108 121 39 / 65%);
+  box-shadow: 0 calc(14 * var(--u)) calc(36 * var(--u)) #1a2e1447;
+  color: white;
+  font-size: calc(36 * var(--u));
+  line-height: calc(50 * var(--u));
+}
+
+.schedule-card h3,
+.schedule-card ul {
+  margin: 0;
+  font-size: inherit;
+}
+
+.schedule-card ul {
+  padding-left: 1.5em;
+}
+
+@media (max-width: 700px) {
+  .schedule-title {
+    left: 7%;
+    top: calc(170 * var(--u));
+  }
+
+  .schedule-card {
+    left: 5%;
+    top: calc(330 * var(--u));
+    width: 90%;
+    height: calc(1400 * var(--u));
+    padding: calc(38 * var(--u));
+    font-size: calc(34 * var(--u));
+    line-height: 1.3;
+  }
 }
