@@ -10,13 +10,13 @@
   inset: 0;
   margin: auto;
   height: fit-content;
-  width: 55em;
+  width: 59em;
   display: grid;
-  grid-template-columns: 31em 23em;
+  grid-template-columns: 1.27fr 1fr;
   align-items: start;
-  gap: 1em;
+  gap: 2em 1.15em;
   color: white;
-  font-size: min(1.55cqw, 2.35svh);
+  font-size: min(1.5cqw, 2.2svh);
   line-height: 1.35;
 }
 
@@ -24,21 +24,39 @@
   grid-column: 1 / -1;
   text-align: center;
   margin: 0;
-  font-size: 3em;
-  letter-spacing: -0.02em;
-  text-shadow: 0 0.06em 0.25em #0d1a0d66;
+  font-size: 3.45em;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  text-shadow: 0 0.06em 0.23em #0004;
 }
 
 .schedule-card {
   padding: 1.4em;
-  border-radius: 1em;
-  background: rgb(70 84 21 / 80%);
-  box-shadow: 0 0.5em 1.2em #1a2e1447;
+  border: 1px solid #ffffff40;
+  border-radius: 19px;
+  background: rgb(0 0 0 / 72%);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  box-shadow: 0 0.6em 1.8em #0002;
 }
 
 .schedule-card h3 {
-  margin: 0 0 0.6em;
-  font-size: 1.45em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 0.45em;
+  font-size: 1.8em;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.schedule-card h3 span {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: normal;
+  padding: 0.4em 0.85em;
+  background: #ffffff24;
+  border-radius: 2em;
 }
 
 .schedule-card ul {
@@ -50,21 +68,36 @@
 .schedule-card li {
   display: grid;
   grid-template-columns: 10.75em 1fr;
-  gap: 0.5em;
-  padding: 0.29em 0;
-  border-top: 1px solid #ffffff40;
+  align-items: baseline;
+  gap: 0.45em;
+  padding: 0.35em 0;
+  border-top: 1px solid #ffffff30;
+}
+
+.schedule-card .schedule-highlight {
+  margin: 0.18em -0.55em;
+  padding: 0.48em 0.55em;
+  background: white;
+  color: #141414;
+  font-weight: 700;
+  border-radius: 0.4em;
+}
+
+.schedule-highlight + li {
+  border-color: transparent;
 }
 
 .schedule-card strong {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  font-size: 0.94em;
+  font-size: 0.91em;
 }
 
 @media (max-width: 700px) {
   .schedule-content {
     width: 92%;
     grid-template-columns: 1fr;
+    gap: 1.15em;
     font-size: 3.5cqw;
   }
 
