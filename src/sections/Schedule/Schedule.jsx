@@ -4,41 +4,53 @@ import fg from './fg.webp'
 import './Schedule.css'
 
 const saturday = [
-  ['9:30–10:30 AM', 'Participant check-in & breakfast'],
-  ['10:30–11:15 AM', 'Opening ceremony, sponsor introductions & challenge announcements'],
-  ['11:15 AM–12:00 PM', 'Team formation & networking'],
-  ['12:00 PM', 'Hacking officially begins', true],
-  ['12:00–1:00 PM', 'Lunch'],
-  ['1:00–2:00 PM', 'Workshop — Ideation & Product Development'],
-  ['2:00–3:00 PM', 'Workshop — Technical Tools & APIs'],
-  ['3:00–4:00 PM', 'Sponsor-led technical workshop'],
-  ['4:00–6:00 PM', 'Open hacking & mentorship'],
+  ['9:00–11:00 AM', 'Student Check-In'],
+  ['10:45–11:30 AM', 'Opening Ceremony / Keynote'],
+  ['11:30 AM', 'Hacking Starts'],
+  ['11:30 AM–12:30 PM', 'Team Formation Mixer / Lunch'],
+  ['1:00–2:00 PM', 'Sponsor Fair'],
+  ['2:00–3:00 PM', 'Workshop 1'],
+  ['3:00–4:00 PM', 'Workshop 2'],
+  ['5:00–6:00 PM', 'Workshop 3'],
   ['6:00–7:00 PM', 'Dinner'],
-  ['7:00–8:00 PM', 'Workshop — UI/UX Design & Prototyping'],
-  ['8:00–10:00 PM', 'Open hacking & mentorship'],
-  ['10:00–10:30 PM', 'Mini-event — Games & team challenges'],
-  ['10:30 PM–12:00 AM', 'Open hacking'],
+  ['7:00–9:00 PM', 'Poker Tournament'],
+  ['7:00–9:00 PM', 'Games'],
+  ['11:00 PM–12:00 AM', 'Stargazing'],
+  ['12:00–1:30 AM', 'Midnight Breakfast'],
 ]
 
-function Schedule() {
+const sunday = [
+  ['10:00 AM–1:00 PM', 'Brunch'],
+  ['11:30 AM', 'Hacking Ends'],
+  ['12:30–2:00 PM', 'Judging — Fair Style'],
+  ['2:00–3:00 PM', 'Judge’s Meeting'],
+  ['3:00 PM', 'Closing Ceremony'],
+]
+
+function ScheduleDay({ date, events }) {
+  return (
+    <div className="schedule-card">
+      <h3>{date}</h3>
+      <ul>
+        {events.map(([time, event]) => (
+          <li key={event}>
+            <strong>{time}</strong>
+            <span>{event}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export default function Schedule() {
   return (
     <Section id="schedule" bg={bg} fg={fg}>
-      <h2 className="schedule-title">
-        Schedule <span aria-hidden="true">→</span>
-      </h2>
-      <div className="schedule-card">
-        sample schedule
-        <h3>Day 1 — Saturday</h3>
-        <ul>
-          {saturday.map(([time, event, highlight]) => (
-            <li key={time}>
-              <strong>{time}:</strong> {highlight ? <strong>{event}</strong> : event}
-            </li>
-          ))}
-        </ul>
+      <div className="schedule-content">
+        <h2>Schedule <span aria-hidden="true">→</span></h2>
+        <ScheduleDay date="Saturday, February 6th" events={saturday} />
+        <ScheduleDay date="Sunday, February 7th" events={sunday} />
       </div>
     </Section>
   )
 }
-
-export default Schedule
