@@ -1,4 +1,8 @@
-/* Placeholder color. Remove once bg art is in. */
-#schedule {
-  background: #c2410c;
+/* Keep the heading accessible until the schedule UI is added. */
+.schedule-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
