@@ -1,12 +1,27 @@
 import Section from '../../Section.jsx'
+import { LINKS } from '../../config/links.js'
 import './Hero.css'
 
-// Placeholder: a colored block with the section name. Replace with the real
-// content, and pass bg={...} (and fg={...} if needed) once the art is exported.
+import bg from './bg.webp'          
+import wordmark from './wordmark.svg'
+import dates from './dates.png'
+
+
 function Hero() {
   return (
-    <Section id="hero">
-      <h1 className="section-placeholder">Hero</h1>
+    <Section id="hero" bg={bg} >
+      <div className="hero-content">
+        <h1 className="hero-title">
+          <img className="hero-wordmark" src={wordmark} alt="HackDuke 2027" /> 
+          
+        </h1>
+
+        <img className="hero-dates" src={dates} alt="February 6 - 7" />
+
+        <a className="hero-apply" href={LINKS.portal} target="_blank" rel="noreferrer">
+          Apply Now
+        </a>
+      </div>
     </Section>
   )
 }

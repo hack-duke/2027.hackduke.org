@@ -1,4 +1,58 @@
-/* Placeholder color. Remove once bg art is in. */
-#hero {
-  background: #1f5fd6;
+
+.hero-content {
+  position: absolute;
+  top: calc(281 * var(--u)); 
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-title {
+  margin: 0;
+}
+
+.hero-wordmark {
+  display: block;
+  width: calc(1019 * var(--u)); 
+  height: auto;
+}
+
+.hero-dates {
+  display: block;
+  width: calc(358 * var(--u));
+  height: auto;
+  margin: calc(48 * var(--u)) 0 calc(28 * var(--u));
+}
+
+.hero-apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(300 * var(--u));         
+  height: calc(84 * var(--u));         
+  border-radius: calc(42 * var(--u));  
+  background: #12324a;                 
+  color: #f6f3e7;                      
+  font-weight: 600;                     
+  font-size: calc(34 * var(--u));       
+  text-decoration: none;
+  box-shadow: 0 calc(12 * var(--u)) calc(28 * var(--u)) rgb(18 51 74 / 0.35);
+  transition: transform 0.15s ease;
+}
+
+.hero-apply:hover {
+  transform: translateY(-2px);
+}
+
+.hero-apply:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .hero-wordmark {
+    width: calc(780 * var(--u));
+  }
 }
