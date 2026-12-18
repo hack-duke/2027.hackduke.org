@@ -1,0 +1,121 @@
+/* The scene lines up with the section art (same box as .section-art), and the
+   1915 x 1085 stage inside it is scaled in JS, so every number below is Figma px. */
+.sign-scene {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--art-w) * var(--u) / 2);
+  width: calc(var(--art-w) * var(--u));
+  height: 100%;
+  pointer-events: none;
+}
+
+.sign-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.sign-chains {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.sign-chain-link,
+.sign-chain-shine {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sign-chain-link {
+  stroke: #3a4350;
+  stroke-width: 7;
+  stroke-dasharray: 9 5;
+}
+.sign-chain-shine {
+  stroke: #7d8794;
+  stroke-width: 2;
+  stroke-dasharray: 5 9;
+  stroke-dashoffset: -2;
+}
+
+.sign-mount {
+  position: absolute;
+  width: 34px;
+  height: 14px;
+  margin: -12px 0 0 -17px;
+  border-radius: 4px;
+  background: #3a4350;
+  box-shadow: inset 0 3px 0 #4f5866;
+}
+
+/* Boards: square wooden planks, same orange as the crates */
+.sign-board {
+  --sign-border: 5px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: 0.7em;
+  box-sizing: border-box;
+  padding: 0.75em;
+  transform-origin: 50% 50%;
+  border: var(--sign-border) solid #b8702c;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 34px, rgb(160 90 30 / 0.18) 34px 37px),
+    linear-gradient(180deg, #f0ad52, #e39a3b);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  filter: drop-shadow(0 14px 10px rgb(60 40 20 / 0.22));
+  will-change: transform;
+}
+.sign-board.is-dragging {
+  cursor: grabbing;
+}
+
+.sign-sponsor {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 0.4em 0.8em;
+  background: #fbf7ec;
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.06);
+  color: #12324a;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+.sign-sponsor img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.sign-sponsor--empty {
+  background: rgb(251 247 236 / 0.55);
+  outline: 3px dashed rgb(18 50 74 / 0.35);
+  outline-offset: -8px;
+  color: rgb(18 50 74 / 0.6);
+}
+.sign-sponsor:focus-visible {
+  outline: 3px solid #12324a;
+  outline-offset: 2px;
+}
+
+/* Rings the chains hook into. Absolute children are placed from inside the
+   border, so pull back by it to centre each ring on the board's outer edge. */
+.sign-eyelet {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: calc(-9px - var(--sign-border)) 0 0 calc(-9px - var(--sign-border));
+  box-sizing: border-box;
+  border: 4px solid #3a4350;
+  border-radius: 50%;
+  background: #7d8794;
+}
