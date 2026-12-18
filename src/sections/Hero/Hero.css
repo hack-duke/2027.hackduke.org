@@ -56,3 +56,79 @@
     width: calc(780 * var(--u));
   }
 }
+
+/* Countdown to the application deadline, under Apply Now. */
+.hero-countdown {
+  margin-top: calc(40 * var(--u));
+  color: #12324a;
+  text-align: center;
+}
+
+.hero-countdown-label,
+.hero-countdown-closed {
+  margin: 0 0 calc(12 * var(--u));
+  font-size: calc(22 * var(--u));
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-countdown-closed {
+  margin-top: calc(40 * var(--u));
+  color: #12324a;
+}
+
+.hero-countdown-units {
+  display: flex;
+  gap: calc(14 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-countdown-units li {
+  display: grid;
+  justify-items: center;
+  width: calc(108 * var(--u));
+  padding: calc(14 * var(--u)) 0 calc(12 * var(--u));
+  border-radius: calc(20 * var(--u));
+  background: rgb(246 243 231 / 62%);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 calc(8 * var(--u)) calc(20 * var(--u)) rgb(18 51 74 / 0.15);
+}
+
+.hero-countdown-value {
+  font-size: calc(44 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-countdown-unit {
+  margin-top: calc(6 * var(--u));
+  font-size: calc(15 * var(--u));
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+@media (max-width: 700px) {
+  .hero-countdown-label,
+  .hero-countdown-closed {
+    font-size: max(11px, calc(28 * var(--u)));
+  }
+
+  .hero-countdown-units li {
+    width: calc(140 * var(--u));
+  }
+
+  .hero-countdown-value {
+    font-size: calc(58 * var(--u));
+  }
+
+  .hero-countdown-unit {
+    font-size: max(9px, calc(20 * var(--u)));
+  }
+}

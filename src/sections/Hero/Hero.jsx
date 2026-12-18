@@ -1,6 +1,7 @@
 import Section from '../../Section.jsx'
 import { LINKS } from '../../config/links.js'
 import './Hero.css'
+import Countdown from './Countdown.jsx'
 
 import bg from './bg.webp'          
 import wordmark from './wordmark.svg'
@@ -21,6 +22,8 @@ function Hero() {
         <a className="hero-apply" href={LINKS.portal} target="_blank" rel="noreferrer">
           Apply Now
         </a>
+
+        <Countdown />
       </div>
     </Section>
   )
