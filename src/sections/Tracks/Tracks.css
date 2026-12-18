@@ -1,4 +1,139 @@
-/* Placeholder color. Remove once bg art is in. */
-#tracks {
-  background: #5b3bc2;
+/* Every number is Figma px times --u (see Section.css). Positions are measured
+   from the top of the section, which starts at y = 1760 in the Figma frame. */
+
+.tracks-title {
+  position: absolute;
+  left: calc(716 * var(--u));
+  top: calc((1866 - 1760) * var(--u));
+  margin: 0;
+  color: #fff;
+  font-size: calc(96 * var(--u));
+  font-weight: 700;
+  letter-spacing: calc(-1.92 * var(--u));
+  line-height: normal;
+  text-shadow: 0 calc(6 * var(--u)) calc(24 * var(--u)) #0d1a0d66;
+}
+
+.tracks-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The rock's box is its exported SVG. --s shrinks the rocks on phones. */
+.tracks-rock {
+  --s: 1;
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--s) * var(--u));
+  height: calc(var(--h) * var(--s) * var(--u));
+  outline: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tracks-rock-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1),
+    filter 0.3s ease;
+}
+
+/* The foreground leaves, sized like .section-art in Section.css. Stacking inside
+   .section-ui: rocks (auto) < leaves (1) < track names (2). */
+.tracks-fg {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--art-w) * var(--u) / 2);
+  z-index: 1;
+  width: calc(var(--art-w) * var(--u));
+  max-width: none;
+  height: calc(100% + 1px);
+  pointer-events: none;
+}
+
+/* The track name: a pill under the rock that rises and fades in. */
+.tracks-rock-name {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--cx) * var(--s) * var(--u));
+  top: calc((var(--by) * var(--s) + 14) * var(--u));
+  padding: calc(10 * var(--u)) calc(24 * var(--u));
+  border-radius: 999px;
+  background: rgb(31 58 38 / 88%);
+  box-shadow: 0 calc(8 * var(--u)) calc(20 * var(--u)) rgb(13 26 13 / 30%);
+  color: #fffbec;
+  font-size: calc(30 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, calc(-12 * var(--u)));
+  transition:
+    opacity 0.25s ease,
+    transform 0.3s ease;
+}
+
+.tracks-rock:is(:hover, :focus) .tracks-rock-art {
+  transform: translateY(calc(-14 * var(--u))) scale(1.05);
+  filter: drop-shadow(0 calc(18 * var(--u)) calc(16 * var(--u)) rgb(13 26 13 / 35%));
+}
+
+.tracks-rock:is(:hover, :focus) .tracks-rock-name {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.tracks-rock:focus-visible .tracks-rock-art {
+  filter: drop-shadow(0 0 calc(6 * var(--u)) #fffbec)
+    drop-shadow(0 calc(18 * var(--u)) calc(16 * var(--u)) rgb(13 26 13 / 35%));
+}
+
+/* No hover on touch screens, so the names are always shown there. */
+@media (hover: none) {
+  .tracks-rock-name {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tracks-rock-art,
+  .tracks-rock-name {
+    transition: opacity 0.2s ease;
+  }
+
+  .tracks-rock:is(:hover, :focus) .tracks-rock-art {
+    transform: none;
+  }
+
+  .tracks-rock-name,
+  .tracks-rock:is(:hover, :focus) .tracks-rock-name {
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Phones show only the middle 900px of the art (x 507.5 to 1407.5 in Figma), so
+   the rocks move into two columns there and get a little smaller. */
+@media (max-width: 700px) {
+  .tracks-title {
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+
+  .tracks-rock {
+    --s: 0.8;
+    left: calc(var(--mx) * var(--u));
+    top: calc(var(--my) * var(--u));
+  }
+
+  .tracks-rock-name {
+    font-size: calc(40 * var(--u));
+    padding: calc(12 * var(--u)) calc(28 * var(--u));
+  }
 }
