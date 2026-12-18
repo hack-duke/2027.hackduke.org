@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import logo from './logo.svg'
 import './Nav.css'
 
-const LINKS = ['About', 'Tracks', 'Schedule', 'Speakers', 'Sponsors', 'FAQ']
+const LINKS = ['About', 'Tracks', 'Schedule', 'Speakers', 'Sponsors', 'FAQs']
 
 function Nav() {
   const [active, setActive] = useState('about')
@@ -18,7 +18,7 @@ function Nav() {
       const current = sections.findLast(section => section.getBoundingClientRect().top <= marker)
       // The last section may be too short to reach the sticky bar.
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
-      setActive(atEnd ? 'faq' : current?.id ?? 'about')
+      setActive(atEnd ? 'faqs' : current?.id ?? 'about')
     }
     updateActive()
     window.addEventListener('scroll', updateActive, { passive: true })
