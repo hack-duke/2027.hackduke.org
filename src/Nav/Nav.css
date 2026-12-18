@@ -50,7 +50,7 @@
 .nav-links a {
   display: grid;
   place-items: center;
-  min-height: max(40px, 58 * var(--u));
+  min-height: max(32px, 47 * var(--u));
   padding-inline: calc(22 * var(--u));
   border-radius: 999px;
   color: inherit;
@@ -80,56 +80,114 @@
   display: none;
 }
 
+/* Phones and small tablets: the logo and a menu button float as two cream
+   circles, and the menu drops down from the button as a cream card.
+   Colors match the schedule: forest-green ink and cream. */
 @media (max-width: 850px) {
   .home-nav {
+    --nav-ink: #1f3a26;
+    --nav-cream: #fffbec;
     top: 16px;
     height: 48px;
     margin-bottom: -48px;
+    color: var(--nav-ink);
     font-size: 18px;
   }
 
-  .nav-logo {
-    left: 20px;
-    width: 44px;
-  }
-
+  .nav-logo,
   .home-nav button,
   .nav-links {
-    right: 16px;
-    background: #d5e5f5ed;
-    box-shadow: 0 4px #1f4a2e59;
+    background: rgb(255 251 236 / 85%);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    backdrop-filter: blur(10px) saturate(1.2);
+    box-shadow:
+      0 0 0 1px rgb(31 58 38 / 8%),
+      0 6px 20px rgb(31 58 38 / 18%);
+  }
+
+  .nav-logo {
+    left: 16px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+  }
+
+  .nav-logo img {
+    width: 24px;
   }
 
   .home-nav button {
     display: grid;
     place-items: center;
+    right: 16px;
     width: 48px;
     height: 48px;
     color: inherit;
     border: none;
+    border-radius: 50%;
     cursor: pointer;
   }
 
+  .home-nav button svg path {
+    stroke-linecap: round;
+  }
+
   .nav-links {
-    display: none;
-    inset-block: 60px auto;
+    top: 60px;
+    right: 16px;
+    bottom: auto;
     left: auto;
     transform: none;
     flex-direction: column;
     align-items: stretch;
-    width: min(240px, 100% - 32px);
+    gap: 2px;
+    width: 220px;
     height: auto;
-    max-height: calc(100dvh - 96px);
-    overflow-y: auto;
-    padding: 12px;
-    border-radius: 26px;
+    padding: 8px;
+    border-radius: 20px;
+    transform-origin: top right;
+    /* Closed: hidden and out of the tab order, but kept in layout so it can animate. */
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.94;
   }
 
   .home-nav button[aria-expanded="true"] + .nav-links {
-    display: flex;
+    visibility: visible;
+    opacity: 1;
+    scale: 1;
   }
 
   .nav-links a {
-    min-height: 48px;
+    place-items: center start;
+    min-height: 44px;
+    padding-inline: 16px;
+    border-radius: 12px;
+  }
+
+  .nav-links a:hover {
+    background: rgb(31 58 38 / 8%);
+  }
+
+  /* Current section: the same dark pill as the schedule's highlighted rows. */
+  .nav-links a[aria-current] {
+    background: var(--nav-ink);
+    color: var(--nav-cream);
+  }
+
+  .home-nav :focus-visible {
+    outline-color: var(--nav-ink);
+  }
+}
+
+@media (max-width: 850px) and (prefers-reduced-motion: no-preference) {
+  .nav-links {
+    transition: opacity 160ms ease, scale 160ms ease, visibility 0s linear 160ms;
+  }
+
+  .home-nav button[aria-expanded="true"] + .nav-links {
+    transition: opacity 160ms ease, scale 160ms ease, visibility 0s;
   }
 }
