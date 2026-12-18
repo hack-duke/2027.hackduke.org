@@ -1,15 +1,193 @@
 .home-nav {
+  --u: calc(100cqw / 1915);
   position: sticky;
-  top: 12px;
+  top: calc(73 * var(--u));
   z-index: 10;
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  height: 0; /* floats over the hero instead of pushing it down */
+  height: calc(120 * var(--u));
+  margin-bottom: calc(-120 * var(--u));
+  color: #173b24;
+  font: 600 max(16px, 30 * var(--u)) 'Outfit', system-ui, sans-serif;
+  letter-spacing: calc(.2 * var(--u));
+  pointer-events: none;
 }
-.home-nav a {
-  color: #fff;
-  font-family: 'Outfit', system-ui, sans-serif;
-  font-weight: 600;
-  text-transform: capitalize;
+
+.home-nav > * {
+  position: absolute;
+  pointer-events: auto;
+}
+
+.nav-logo {
+  left: calc(83 * var(--u));
+  width: calc(80 * var(--u));
+}
+
+.nav-logo img {
+  display: block;
+  width: 100%;
+}
+
+.nav-links,
+.home-nav button {
+  border-radius: 999px;
+  background: #5c83b373;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 calc(7 * var(--u)) #1f4a2e59;
+}
+
+.nav-links {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: max(615px, 1153 * var(--u));
+  height: max(56px, 110 * var(--u));
+  padding-inline: calc(53 * var(--u));
+}
+
+.nav-links a {
+  display: grid;
+  place-items: center;
+  min-height: max(32px, 47 * var(--u));
+  padding-inline: calc(22 * var(--u));
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-links a {
+    transition: background-color 180ms ease;
+  }
+}
+
+.nav-links a:hover {
+  background: #3a479a29;
+}
+
+.nav-links a[aria-current] {
+  background: #3a479a59;
+}
+
+.home-nav :focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+
+.home-nav button {
+  display: none;
+}
+
+/* Phones and small tablets: the logo and a menu button float as two cream
+   circles, and the menu drops down from the button as a cream card.
+   Colors match the schedule: forest-green ink and cream. */
+@media (max-width: 850px) {
+  .home-nav {
+    --nav-ink: #1f3a26;
+    --nav-cream: #fffbec;
+    top: 16px;
+    height: 48px;
+    margin-bottom: -48px;
+    color: var(--nav-ink);
+    font-size: 18px;
+  }
+
+  .nav-logo,
+  .home-nav button,
+  .nav-links {
+    background: rgb(255 251 236 / 85%);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    backdrop-filter: blur(10px) saturate(1.2);
+    box-shadow:
+      0 0 0 1px rgb(31 58 38 / 8%),
+      0 6px 20px rgb(31 58 38 / 18%);
+  }
+
+  .nav-logo {
+    left: 16px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+  }
+
+  .nav-logo img {
+    width: 24px;
+  }
+
+  .home-nav button {
+    display: grid;
+    place-items: center;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+    color: inherit;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .home-nav button svg path {
+    stroke-linecap: round;
+  }
+
+  .nav-links {
+    top: 60px;
+    right: 16px;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    width: 220px;
+    height: auto;
+    padding: 8px;
+    border-radius: 20px;
+    transform-origin: top right;
+    /* Closed: hidden and out of the tab order, but kept in layout so it can animate. */
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.94;
+  }
+
+  .home-nav button[aria-expanded="true"] + .nav-links {
+    visibility: visible;
+    opacity: 1;
+    scale: 1;
+  }
+
+  .nav-links a {
+    place-items: center start;
+    min-height: 44px;
+    padding-inline: 16px;
+    border-radius: 12px;
+  }
+
+  .nav-links a:hover {
+    background: rgb(31 58 38 / 8%);
+  }
+
+  /* Current section: the same dark pill as the schedule's highlighted rows. */
+  .nav-links a[aria-current] {
+    background: var(--nav-ink);
+    color: var(--nav-cream);
+  }
+
+  .home-nav :focus-visible {
+    outline-color: var(--nav-ink);
+  }
+}
+
+@media (max-width: 850px) and (prefers-reduced-motion: no-preference) {
+  .nav-links {
+    transition: opacity 160ms ease, scale 160ms ease, visibility 0s linear 160ms;
+  }
+
+  .home-nav button[aria-expanded="true"] + .nav-links {
+    transition: opacity 160ms ease, scale 160ms ease, visibility 0s;
+  }
 }
