@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1886" height="607" viewBox="29 540 1886 607" fill="none"><path id="Vector 126" d="M1923 557.595V1243L42 1226.86C96.7801 1156.46 275.085 1012.81 550.065 1001.39C825.044 989.98 967.538 1072.13 1116.02 908.05C1363.26 634.818 1400.05 768.48 1509.94 696.847C1664.18 552.717 1849.58 543.949 1923 557.595Z" fill="#288585" />
+<g id="Vector 900" filter="url(#filter1_g_702_2)">
+<path d="M1480 798.747C1818.63 841.915 1923.67 840.263 1945.29 846.831C1945.43 853.823 1946.42 856.617 1948.5 853.747C1950.87 850.471 1950.5 848.413 1945.29 846.831C1944.41 802.416 1977.91 588.592 1986.01 580.706C1995.39 571.578 1841.06 566.227 1803.5 616.246C1773.45 656.262 1663.51 683.068 1640 680.247C1593.54 691.607 1546.52 739.953 1480 798.747Z" fill="#266D64" />
+</g>
+<g id="Vector 901" filter="url(#filter2_g_702_2)">
+<path d="M1150.73 858.108C1274.67 732.36 1386.07 718.171 1426.27 726.795C1351.42 725.165 1278.73 810.641 1251.74 853.583C1166.43 907.486 1026.79 983.856 1150.73 858.108Z" fill="#42ADAD" />
+</g>
+<defs><filter id="filter2_g_702_2" x="1078.03" y="701.153" width="371.848" height="248.809" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feTurbulence type="fractalNoise" baseFrequency="0.031948883086442947 0.031948883086442947" numOctaves="3" seed="9126" />
+<feDisplacementMap in="shape" scale="47.200000762939453" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_702_2">
+<feMergeNode in="displacedImage" />
+</feMerge>
+</filter>
+<filter id="filter1_g_702_2" x="1424.7" y="519.421" width="617.022" height="390.743" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feTurbulence type="fractalNoise" baseFrequency="0.019011408090591431 0.019011408090591431" numOctaves="3" seed="461" />
+<feDisplacementMap in="shape" scale="110.59999847412109" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_702_2">
+<feMergeNode in="displacedImage" />
+</feMerge>
+</filter>
+</defs></svg>

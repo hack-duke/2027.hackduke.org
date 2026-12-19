@@ -1,0 +1,169 @@
+/* Section-local Figma px: FAQ starts at y = 8817, so top = (figmaY - 8817). */
+
+/* FAQ is last, so it may grow when an answer is open or on phones.
+   At rest it is the same height as its Figma slice. */
+#faqs {
+  height: auto;
+}
+
+#faqs .section-ui {
+  position: relative;
+  min-height: calc(var(--h) * var(--u));
+}
+
+/* The bottom padding keeps the questions clear of the truck. */
+.faq-content {
+  position: relative;
+  padding: calc(121 * var(--u)) calc(136 * var(--u)) calc(360 * var(--u));
+}
+
+.faq-title {
+  margin: 0;
+  line-height: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* FAQ.svg has a wide glow around the letters. The negative margins
+   pull that glow outside the layout so the letters sit where the
+   text heading used to be. */
+.faq-title img {
+  display: block;
+  width: calc(438 * var(--u));
+  height: auto;
+  margin: calc(-77 * var(--u)) 0 calc(-43 * var(--u)) calc(-57 * var(--u));
+  pointer-events: none;
+}
+
+.faq-list {
+  --gap: calc(16 * var(--u));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: var(--gap);
+  margin-top: calc(52 * var(--u));
+}
+
+.faq-column {
+  display: grid;
+  gap: var(--gap);
+}
+
+/* Same cream glass and forest-green ink as the schedule and speakers. */
+.faq-question {
+  box-sizing: border-box;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: calc(20 * var(--u));
+  background: rgb(255 251 236 / 72%);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  color: #1f3a26;
+}
+
+.faq-question summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: calc(16 * var(--u)) calc(26 * var(--u));
+  font-size: max(15px, calc(24 * var(--u)));
+  font-weight: 600;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-question summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question summary::after {
+  content: '+' / '';
+  font-size: 1.3em;
+  line-height: 1;
+}
+
+.faq-question[open] summary::after {
+  content: '−' / '';
+}
+
+/* Hover and focus are drawn on the card, not the summary, so they follow its
+   rounded corners (a summary can't inherit border-radius from its details). */
+.faq-question:has(summary:hover) {
+  background: rgb(255 251 236 / 86%);
+}
+
+.faq-question summary:focus-visible {
+  outline: none;
+}
+
+.faq-question:has(summary:focus-visible) {
+  outline: 3px solid #1f3a26;
+  outline-offset: -3px;
+}
+
+.faq-question p {
+  white-space: pre-line;
+  margin: 0;
+  padding: 0 calc(26 * var(--u)) calc(20 * var(--u));
+  font-size: max(14px, calc(21 * var(--u)));
+  line-height: 1.5;
+}
+
+/* Bottom right, over the bushes, so it never covers the truck. */
+.faq-conduct {
+  position: absolute;
+  right: calc(136 * var(--u));
+  bottom: calc(48 * var(--u));
+  padding: calc(14 * var(--u)) calc(28 * var(--u));
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 999px;
+  background: rgb(255 251 236 / 86%);
+  color: #1f3a26;
+  font-size: max(14px, calc(22 * var(--u)));
+  font-weight: 600;
+  line-height: 1.3;
+  text-underline-offset: 0.2em;
+}
+
+.faq-conduct:hover {
+  background: #fffbec;
+}
+
+.faq-conduct:focus-visible {
+  outline: 3px solid #1f3a26;
+  outline-offset: -3px;
+}
+
+/* Phones: one column, with the section growing to fit. */
+@media (max-width: 700px) {
+  .faq-content {
+    padding: calc(90 * var(--u)) calc(50 * var(--u)) calc(620 * var(--u));
+  }
+
+  .faq-title img {
+    margin-inline: auto;
+  }
+
+  .faq-list {
+    --gap: calc(20 * var(--u));
+    grid-template-columns: 1fr;
+  }
+
+  .faq-question summary {
+    padding: calc(28 * var(--u)) calc(36 * var(--u));
+    font-size: calc(38 * var(--u));
+  }
+
+  .faq-question p {
+    padding: 0 calc(36 * var(--u)) calc(32 * var(--u));
+    font-size: calc(34 * var(--u));
+  }
+
+  .faq-conduct {
+    right: calc(50 * var(--u));
+    bottom: calc(40 * var(--u));
+    padding: calc(28 * var(--u)) calc(36 * var(--u));
+    font-size: calc(34 * var(--u));
+  }
+}
