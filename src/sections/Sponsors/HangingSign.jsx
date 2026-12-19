@@ -69,14 +69,18 @@ function buildScene(signs, layout) {
 const STEP = 1000 / 60
 
 function Sponsor({ name, logo, href }) {
-  const inner = logo ? <img src={logo} alt={name} draggable={false} /> : <span>{name}</span>
-  const cls = `sign-sponsor${logo ? '' : ' sign-sponsor--empty'}`
+  // The logo is used as a stencil, so only its transparency matters, not its colors.
+  const inner = logo ? (
+    <span className="sign-logo" role="img" aria-label={name} style={{ maskImage: `url("${logo}")` }} />
+  ) : (
+    <span className="sign-name">{name}</span>
+  )
   return href ? (
-    <a className={cls} href={href} target="_blank" rel="noreferrer" draggable={false}>
+    <a className="sign-sponsor" href={href} target="_blank" rel="noreferrer" draggable={false}>
       {inner}
     </a>
   ) : (
-    <div className={cls}>{inner}</div>
+    <div className="sign-sponsor">{inner}</div>
   )
 }
 

@@ -80,27 +80,24 @@
 .sign-sponsor {
   flex: 1;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   min-width: 0;
-  padding: 0.4em 0.8em;
-  background: #fbf7ec;
-  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.06);
-  color: #12324a;
-  font-weight: 600;
+  padding: 0.1em 0.6em;
+  color: rgb(84 40 10 / 0.8); /* see-through brown, like it's branded into the wood */
   text-align: center;
   text-decoration: none;
 }
-.sign-sponsor img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  pointer-events: none;
+.sign-logo {
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  mask: center / contain no-repeat;
 }
-.sign-sponsor--empty {
-  background: rgb(251 247 236 / 0.55);
-  outline: 3px dashed rgb(18 50 74 / 0.35);
-  outline-offset: -8px;
-  color: rgb(18 50 74 / 0.6);
+.sign-name {
+  font-size: 1.7em;
+  font-weight: 600;
+  line-height: 1.1;
 }
 .sign-sponsor:focus-visible {
   outline: 3px solid #12324a;
