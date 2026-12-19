@@ -41,6 +41,9 @@ export default function useTruckZoom(anchorRef) {
     // the blur flickers.
     const fading = section?.querySelectorAll('.speakers-title, .speakers-card')
     if (!bg || !ui || !fading?.length) return
+    const sponsors = document.getElementById('sponsors')
+    const sponsorsBg = sponsors?.querySelector('.section-bg')
+    const sponsorsUi = sponsors?.querySelector('.section-ui')
 
     // offset* sizes ignore transforms, so these are right mid-animation too.
     const artHeight = () => bg.offsetHeight - 1
@@ -108,6 +111,27 @@ export default function useTruckZoom(anchorRef) {
           .to(fading, { autoAlpha: 0, ease: 'power1.in', duration: steps.cards[1] }, steps.cards[0])
           // Pad the timeline to the full range so the fade's timing matches.
           .set({}, {}, 1)
+
+        // Wide screens: once the zoom ends, Sponsors holds still for a short
+        // stretch of scrolling (the extra height truckZoom.css gives it), so
+        // the page doesn't rush straight on past it. Phones skip this, since
+        // the Sponsors art is shorter than the screen there.
+        if (conditions.wide && sponsorsBg && sponsorsUi) {
+          // Sponsors' height, minus the blue added on top and the art itself.
+          const pause = () =>
+            sponsors.offsetHeight - sponsorsBg.offsetTop - (sponsorsBg.offsetHeight - 1)
+          gsap.to([sponsorsBg, sponsorsUi], {
+            y: pause,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sponsors,
+              start: 'top top',
+              end: () => `+=${pause()}`,
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          })
+        }
       },
     )
 
