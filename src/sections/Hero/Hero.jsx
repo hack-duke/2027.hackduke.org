@@ -5,7 +5,7 @@ import Countdown from './Countdown.jsx'
 
 import bg from './bg.webp'          
 import wordmark from './wordmark.svg'
-import dates from './dates.png'
+import sign from './sign.svg'
 
 
 function Hero() {
@@ -17,14 +17,14 @@ function Hero() {
           
         </h1>
 
-        <img className="hero-dates" src={dates} alt="February 6 - 7" />
-
         <a className="hero-apply" href={LINKS.portal} target="_blank" rel="noreferrer">
           Apply Now
         </a>
 
         <Countdown />
       </div>
+
+      <img className="hero-sign" src={sign} alt="February 6 - 7" draggable="false" />
     </Section>
   )
 }

@@ -1,12 +1,20 @@
 import Section from '../../Section.jsx'
 import './Speakers.css'
 import bg from './bg.webp'
+import richardHipp from './richard_hipp.jpeg'
 
-// Speakers haven't been announced yet, so each entry is empty and shows a
-// "Coming soon" card. To announce one, fill it in:
-//   { name: 'Ada Lovelace', role: 'Engineer, Company', photo }
-// where `photo` is optional (import the image from this folder).
-const SPEAKERS = [{}, {}]
+// An empty entry shows a "Coming soon" card. To announce a speaker, fill it in:
+//   { name: 'Ada Lovelace', role: 'Engineer, Company', photo, bio: '...' }
+// where `photo` and `bio` are optional (import the photo from this folder).
+const SPEAKERS = [
+  {
+    name: 'Dr. Richard Hipp',
+    role: 'Creator of SQLite',
+    photo: richardHipp,
+    bio: 'Dr. Richard Hipp is a Duke alumni and the creator of SQLite, one of the most widely deployed database engines in the world. Since founding SQLite in 2000, his work has become integral to billions of devices and applications worldwide. He is also the founder of Hwaci and the creator of several open-source software projects, including Fossil.',
+  },
+  {},
+]
 
 function initials(name) {
   return name
@@ -33,6 +41,7 @@ function Speakers() {
               )}
               <p className="speakers-name">{speaker.name}</p>
               <p className="speakers-role">{speaker.role}</p>
+              {speaker.bio && <p className="speakers-bio">{speaker.bio}</p>}
             </li>
           ) : (
             <li className="speakers-card speakers-tba" key={i}>

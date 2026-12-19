@@ -22,7 +22,7 @@
   right: calc(150 * var(--u));
   top: calc(330 * var(--u));
   display: grid;
-  grid-template-columns: calc(320 * var(--u)) 1fr calc(320 * var(--u));
+  grid-template-columns: calc(400 * var(--u)) 1fr calc(400 * var(--u));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -36,8 +36,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: calc(420 * var(--u));
-  padding: calc(48 * var(--u)) calc(28 * var(--u));
+  min-height: calc(420 * var(--u));
+  padding: calc(48 * var(--u)) calc(36 * var(--u));
   box-sizing: border-box;
   border: 1px solid rgb(255 255 255 / 70%);
   border-radius: calc(28 * var(--u));
@@ -85,18 +85,27 @@
   opacity: 0.75;
 }
 
-/* Phones: the two cards side by side. Must still end above calc(1282 * var(--u)). */
+/* Left-aligned so the paragraph is easy to read. */
+.speakers-bio {
+  margin: calc(22 * var(--u)) 0 0;
+  font-size: calc(19 * var(--u));
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* Phones: the cards stack, each with the photo beside the name and the bio
+   underneath. Must still end above calc(1282 * var(--u)). */
 @media (max-width: 700px) {
   .speakers-title {
     top: calc(40 * var(--u));
   }
 
   .speakers-list {
-    left: calc(80 * var(--u));
-    right: calc(80 * var(--u));
-    top: calc(220 * var(--u));
-    grid-template-columns: repeat(2, 1fr);
-    gap: calc(40 * var(--u));
+    left: calc(70 * var(--u));
+    right: calc(70 * var(--u));
+    top: calc(200 * var(--u));
+    grid-template-columns: 1fr;
+    gap: calc(30 * var(--u));
   }
 
   .speakers-card:nth-child(2) {
@@ -104,20 +113,39 @@
   }
 
   .speakers-card {
-    height: calc(440 * var(--u));
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: calc(32 * var(--u));
+    min-height: 0;
+    padding: calc(36 * var(--u)) calc(40 * var(--u));
+    text-align: left;
   }
 
   .speakers-photo {
-    width: calc(200 * var(--u));
-    height: calc(200 * var(--u));
-    font-size: calc(64 * var(--u));
+    grid-row: span 2;
+    width: calc(150 * var(--u));
+    height: calc(150 * var(--u));
+    font-size: calc(56 * var(--u));
+  }
+
+  .speakers-tba .speakers-photo {
+    font-size: calc(70 * var(--u));
   }
 
   .speakers-name {
-    font-size: calc(38 * var(--u));
+    align-self: end;
+    margin: 0;
+    font-size: max(15px, calc(38 * var(--u)));
   }
 
   .speakers-role {
-    font-size: calc(30 * var(--u));
+    align-self: start;
+    font-size: max(12px, calc(28 * var(--u)));
+  }
+
+  .speakers-bio {
+    grid-column: 1 / -1;
+    margin-top: calc(28 * var(--u));
+    font-size: max(12px, calc(26 * var(--u)));
   }
 }

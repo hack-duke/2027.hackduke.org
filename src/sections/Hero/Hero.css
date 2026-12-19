@@ -19,14 +19,21 @@
   height: auto;
 }
 
-.hero-dates {
-  display: block;
-  width: calc(358 * var(--u));
+/* Wooden signpost with the dates, bottom left. Its post runs past the
+   bottom of the hero into the About grass, as in the Figma. */
+.hero-sign {
+  position: absolute;
+  top: calc(800 * var(--u));
+  left: calc(250 * var(--u));
+  width: calc(295 * var(--u));
   height: auto;
-  margin: calc(48 * var(--u)) 0 calc(28 * var(--u));
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .hero-apply {
+  margin-top: calc(56 * var(--u));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -54,6 +61,13 @@
 @media (max-width: 700px) {
   .hero-wordmark {
     width: calc(780 * var(--u));
+  }
+
+  /* Smaller on phones so it clears the countdown. */
+  .hero-sign {
+    top: calc(830 * var(--u));
+    left: calc(90 * var(--u));
+    width: calc(230 * var(--u));
   }
 }
 
