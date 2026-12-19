@@ -1,6 +1,9 @@
 .home {
   container-type: inline-size; /* makes 100cqw in Section.css mean "page width" */
-  overflow-x: clip;
+  /* Clip both ways: art that is moved or scaled past the page (like the
+     Speakers truck zoom) must not make the page longer or wider. Unlike
+     hidden, clip keeps the sticky nav working. */
+  overflow: clip;
 }
 
 /* Placeholder label: big white text in the middle of a section.

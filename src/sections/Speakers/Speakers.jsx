@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import Section from '../../Section.jsx'
+import useTruckZoom from './useTruckZoom.js'
 import './Speakers.css'
 import bg from './bg.webp'
 import richardHipp from './richard_hipp.jpeg'
@@ -25,9 +27,12 @@ function initials(name) {
 }
 
 function Speakers() {
+  const titleRef = useRef(null)
+  useTruckZoom(titleRef)
+
   return (
     <Section id="speakers" bg={bg}>
-      <h2 className="speakers-title">Speakers</h2>
+      <h2 className="speakers-title" ref={titleRef}>Speakers</h2>
       <ul className="speakers-list">
         {SPEAKERS.map((speaker, i) =>
           speaker.name ? (

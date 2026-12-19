@@ -1,0 +1,16 @@
+/* Extra scroll room for the truck zoom (see useTruckZoom.js): Speakers gets
+   taller so the zoom plays out over more scrolling, while its art keeps its
+   own height. The added space is never seen, because the art is held in
+   place over it.
+
+   Wide screens only. On phones the art is shorter than the screen, so the
+   extra space would show as a blank band. */
+@media (width > 700px) and (prefers-reduced-motion: no-preference) {
+  #speakers.section {
+    height: calc(var(--h) * var(--u) + 70vh);
+  }
+
+  #speakers .section-bg {
+    height: calc(var(--h) * var(--u) + 1px);
+  }
+}
