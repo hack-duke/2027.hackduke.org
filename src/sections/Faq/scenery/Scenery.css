@@ -1,0 +1,136 @@
+/* Every number is Figma px times --u (see Section.css), measured from the
+   top-left of the FAQ art. */
+
+.faq-scenery {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.faq-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0d79ae, #3597d9);
+}
+
+/* Centered like .section-art, and pinned to the bottom: when an open answer
+   makes the section taller, the sky fills the extra height. */
+.faq-artboard {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - var(--art-w) * var(--u) / 2);
+  width: calc(var(--art-w) * var(--u));
+  height: calc(1147 * var(--u));
+}
+
+.faq-layer {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  max-width: none;
+  height: auto;
+}
+
+.faq-cloud-right {
+  --x: 1419;
+  --y: 242;
+  --w: 988;
+}
+
+.faq-cloud-left {
+  --x: -368;
+  --y: 359;
+  --w: 1057;
+}
+
+.faq-cloud-small {
+  --x: 1080;
+  --y: 640;
+  --w: 480;
+}
+
+.faq-hill-far {
+  --x: 521;
+  --y: 679;
+  --w: 1394;
+}
+
+.faq-hill-teal {
+  --x: 29;
+  --y: 540;
+  --w: 1886;
+}
+
+.faq-cliff {
+  --x: -2;
+  --y: 488;
+  --w: 878;
+}
+
+.faq-hill-green {
+  --x: -2;
+  --y: 830;
+  --w: 1684;
+}
+
+.faq-hill-dark {
+  --x: 803;
+  --y: 747;
+  --w: 1112;
+}
+
+.faq-road {
+  --x: 208;
+  --y: 1032;
+  --w: 1470;
+}
+
+.faq-tree-small-left {
+  --x: 257;
+  --y: 817;
+  --w: 116;
+}
+
+.faq-tree-small-right {
+  --x: 303;
+  --y: 775;
+  --w: 125;
+}
+
+.faq-tree-pair {
+  --x: 412;
+  --y: 854;
+  --w: 161;
+}
+
+.faq-tree-big-back {
+  --x: 67;
+  --y: 786;
+  --w: 375;
+}
+
+.faq-tree-big-front {
+  --x: -2;
+  --y: 591;
+  --w: 403;
+}
+
+.faq-bush-light {
+  --x: 1164;
+  --y: 821;
+  --w: 751;
+}
+
+.faq-bush-dark {
+  --x: 1405;
+  --y: 824;
+  --w: 510;
+}
+
+.faq-truck {
+  --x: 535;
+  --y: 817;
+  --w: 332;
+}

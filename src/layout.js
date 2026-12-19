@@ -8,5 +8,5 @@ export const LAYOUT = {
   schedule: { y: 4500, h: 1950 },
   speakers: { y: 6450, h: 1282 },
   sponsors: { y: 7732, h: 1085 },
-  faq: { y: 8817, h: 1149 },
+  faqs: { y: 8817, h: 1149 },
 }
