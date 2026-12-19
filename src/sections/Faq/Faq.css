@@ -19,11 +19,20 @@
 
 .faq-title {
   margin: 0;
-  color: #fff;
-  font-size: calc(96 * var(--u));
-  font-weight: 700;
-  letter-spacing: calc(-1.92 * var(--u));
-  line-height: normal;
+  line-height: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* FAQ.svg has a wide glow around the letters. The negative margins
+   pull that glow outside the layout so the letters sit where the
+   text heading used to be. */
+.faq-title img {
+  display: block;
+  width: calc(438 * var(--u));
+  height: auto;
+  margin: calc(-77 * var(--u)) 0 calc(-43 * var(--u)) calc(-57 * var(--u));
+  pointer-events: none;
 }
 
 .faq-list {
@@ -32,7 +41,7 @@
   grid-template-columns: 1fr 1fr;
   align-items: start;
   gap: var(--gap);
-  margin-top: calc(28 * var(--u));
+  margin-top: calc(52 * var(--u));
 }
 
 .faq-column {
@@ -132,8 +141,8 @@
     padding: calc(90 * var(--u)) calc(50 * var(--u)) calc(620 * var(--u));
   }
 
-  .faq-title {
-    text-align: center;
+  .faq-title img {
+    margin-inline: auto;
   }
 
   .faq-list {
