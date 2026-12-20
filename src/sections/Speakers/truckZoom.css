@@ -1,0 +1,49 @@
+/* Extra scroll room for the truck zoom (see useTruckZoom.js): Speakers gets
+   taller so the zoom plays out over more scrolling, while its art keeps its
+   own height. The added space is never seen, because the art is held in
+   place over it.
+
+   Wide screens only. On phones the art is shorter than the screen, so the
+   extra space would show as a blank band. */
+@media (width > 700px) and (prefers-reduced-motion: no-preference) {
+  #speakers.section {
+    height: calc(var(--h) * var(--u) + 70vh);
+  }
+
+  #speakers .section-bg {
+    height: calc(var(--h) * var(--u) + 1px);
+  }
+}
+
+/* Sponsors, on wide screens, is at least as tall as the screen, so the zoom
+   lands on a full screen of it. When the screen is taller than the art, the
+   extra goes on top as the same solid blue as the top of the art, and the
+   art and signs sit below it. (Lives here rather than in Sponsors.css
+   because it's part of the truck transition.) */
+@media (width > 700px) {
+  #sponsors.section {
+    --sponsors-art: calc(var(--h) * var(--u));
+    --sponsors-drop: max(0px, 100vh - var(--sponsors-art));
+    height: calc(var(--sponsors-drop) + var(--sponsors-art));
+    background: #3597d9;
+  }
+
+  #sponsors .section-bg {
+    top: var(--sponsors-drop);
+    height: calc(var(--sponsors-art) + 1px);
+  }
+
+  #sponsors .section-ui {
+    top: var(--sponsors-drop);
+    bottom: auto;
+    height: var(--sponsors-art);
+  }
+}
+
+/* The pause after the zoom: Sponsors gets taller still, and its art and signs
+   are held in place on screen over the added space. */
+@media (width > 700px) and (prefers-reduced-motion: no-preference) {
+  #sponsors.section {
+    height: calc(var(--sponsors-drop) + var(--sponsors-art) + 60vh);
+  }
+}

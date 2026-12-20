@@ -1,0 +1,151 @@
+/* Section-local Figma px: Speakers starts at y = 6450, so top = (figmaY - 6450). */
+
+.speakers-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(90 * var(--u));
+  margin: 0;
+  color: #fff;
+  font-size: calc(96 * var(--u));
+  font-weight: 700;
+  letter-spacing: calc(-1.92 * var(--u));
+  line-height: normal;
+  text-align: center;
+  text-shadow: 0 calc(6 * var(--u)) calc(24 * var(--u)) #0d1a0d66;
+}
+
+/* One card on each side, leaving the middle of the art (the truck) clear. */
+.speakers-list {
+  position: absolute;
+  left: calc(150 * var(--u));
+  right: calc(150 * var(--u));
+  top: calc(330 * var(--u));
+  display: grid;
+  grid-template-columns: calc(400 * var(--u)) 1fr calc(400 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.speakers-card:nth-child(2) {
+  grid-column: 3;
+}
+
+.speakers-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: calc(420 * var(--u));
+  padding: calc(48 * var(--u)) calc(36 * var(--u));
+  box-sizing: border-box;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: calc(28 * var(--u));
+  /* Same cream glass and forest-green ink as the schedule. */
+  background: rgb(255 251 236 / 62%);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 calc(14 * var(--u)) calc(36 * var(--u)) rgb(13 26 13 / 35%);
+  color: #1f3a26;
+  text-align: center;
+}
+
+.speakers-photo {
+  display: grid;
+  place-items: center;
+  width: calc(170 * var(--u));
+  height: calc(170 * var(--u));
+  border-radius: 50%;
+  object-fit: cover;
+  background: rgb(31 58 38 / 10%);
+  font-size: calc(56 * var(--u));
+  font-weight: 700;
+}
+
+/* Not announced yet: an empty dashed photo slot with a question mark. */
+.speakers-tba .speakers-photo {
+  box-sizing: border-box;
+  border: calc(3 * var(--u)) dashed rgb(31 58 38 / 35%);
+  background: rgb(31 58 38 / 6%);
+  color: rgb(31 58 38 / 55%);
+  font-size: calc(80 * var(--u));
+}
+
+.speakers-name {
+  margin: calc(28 * var(--u)) 0 0;
+  font-size: calc(30 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.speakers-role {
+  margin: calc(8 * var(--u)) 0 0;
+  font-size: calc(22 * var(--u));
+  line-height: 1.3;
+  opacity: 0.75;
+}
+
+/* Left-aligned so the paragraph is easy to read. */
+.speakers-bio {
+  margin: calc(22 * var(--u)) 0 0;
+  font-size: calc(19 * var(--u));
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* Phones: the cards stack, each with the photo beside the name and the bio
+   underneath. Must still end above calc(1282 * var(--u)). */
+@media (max-width: 700px) {
+  .speakers-title {
+    top: calc(40 * var(--u));
+  }
+
+  .speakers-list {
+    left: calc(70 * var(--u));
+    right: calc(70 * var(--u));
+    top: calc(200 * var(--u));
+    grid-template-columns: 1fr;
+    gap: calc(30 * var(--u));
+  }
+
+  .speakers-card:nth-child(2) {
+    grid-column: auto;
+  }
+
+  .speakers-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: calc(32 * var(--u));
+    min-height: 0;
+    padding: calc(36 * var(--u)) calc(40 * var(--u));
+    text-align: left;
+  }
+
+  .speakers-photo {
+    grid-row: span 2;
+    width: calc(150 * var(--u));
+    height: calc(150 * var(--u));
+    font-size: calc(56 * var(--u));
+  }
+
+  .speakers-tba .speakers-photo {
+    font-size: calc(70 * var(--u));
+  }
+
+  .speakers-name {
+    align-self: end;
+    margin: 0;
+    font-size: max(15px, calc(38 * var(--u)));
+  }
+
+  .speakers-role {
+    align-self: start;
+    font-size: max(12px, calc(28 * var(--u)));
+  }
+
+  .speakers-bio {
+    grid-column: 1 / -1;
+    margin-top: calc(28 * var(--u));
+    font-size: max(12px, calc(26 * var(--u)));
+  }
+}

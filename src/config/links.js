@@ -1,5 +1,4 @@
-// External links used on the temporary landing page.
-// A button with no URL renders disabled.
+// External links. portal is the Apply Now link.
 export const LINKS = {
   home: 'https://hackduke.org',
   newsletter:

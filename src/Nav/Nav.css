@@ -1,0 +1,209 @@
+.home-nav {
+  --u: calc(100cqw / 1915);
+  position: sticky;
+  top: calc(40 * var(--u));
+  z-index: 10;
+  height: calc(84 * var(--u));
+  margin-bottom: calc(-84 * var(--u));
+  color: #173b24;
+  font: 600 max(15px, 22 * var(--u)) 'Outfit', system-ui, sans-serif;
+  letter-spacing: calc(.2 * var(--u));
+  pointer-events: none;
+}
+
+.home-nav > * {
+  position: absolute;
+  pointer-events: auto;
+}
+
+.nav-logo {
+  left: calc(60 * var(--u));
+  width: max(36px, 56 * var(--u));
+}
+
+.nav-logo img {
+  display: block;
+  width: 100%;
+}
+
+.nav-links,
+.home-nav button {
+  border-radius: 999px;
+  background: #5c83b373;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 calc(5 * var(--u)) #1f4a2e59;
+}
+
+.nav-links {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: max(580px, 960 * var(--u));
+  height: max(46px, 72 * var(--u));
+  padding-inline: calc(28 * var(--u));
+}
+
+.nav-links a {
+  display: grid;
+  place-items: center;
+  min-height: max(28px, 34 * var(--u));
+  padding-inline: max(12px, 18 * var(--u));
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Scrolling down fades the nav out; scrolling up fades it back in. The pieces
+   fade, not .home-nav itself, so nothing about its position changes. */
+.nav-away > * {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-nav > * {
+    transition: opacity 250ms ease;
+  }
+
+  .nav-links a {
+    transition: background-color 180ms ease;
+  }
+}
+
+.nav-links a:hover {
+  background: #3a479a29;
+}
+
+.nav-links a[aria-current] {
+  background: #3a479a59;
+}
+
+.home-nav :focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+
+.home-nav button {
+  display: none;
+}
+
+/* Phones and small tablets: the logo and a menu button float as two cream
+   circles, and the menu drops down from the button as a cream card.
+   Colors match the schedule: forest-green ink and cream. */
+@media (max-width: 850px) {
+  .home-nav {
+    --nav-ink: #1f3a26;
+    --nav-cream: #fffbec;
+    top: 12px;
+    height: 44px;
+    margin-bottom: -44px;
+    color: var(--nav-ink);
+    font-size: 17px;
+  }
+
+  .nav-logo,
+  .home-nav button,
+  .nav-links {
+    background: rgb(255 251 236 / 85%);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    backdrop-filter: blur(10px) saturate(1.2);
+    box-shadow:
+      0 0 0 1px rgb(31 58 38 / 8%),
+      0 6px 20px rgb(31 58 38 / 18%);
+  }
+
+  .nav-logo {
+    left: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+
+  .nav-logo img {
+    width: 22px;
+  }
+
+  .home-nav button {
+    display: grid;
+    place-items: center;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    color: inherit;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .home-nav button svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .home-nav button svg path {
+    stroke-linecap: round;
+  }
+
+  .nav-links {
+    top: 54px;
+    right: 12px;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    width: 200px;
+    height: auto;
+    padding: 6px;
+    border-radius: 18px;
+    transform-origin: top right;
+    /* Closed: hidden and out of the tab order, but kept in layout so it can animate. */
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.94;
+  }
+
+  .home-nav button[aria-expanded="true"] + .nav-links {
+    visibility: visible;
+    opacity: 1;
+    scale: 1;
+  }
+
+  .nav-links a {
+    place-items: center start;
+    min-height: 40px;
+    padding-inline: 14px;
+    border-radius: 12px;
+  }
+
+  .nav-links a:hover {
+    background: rgb(31 58 38 / 8%);
+  }
+
+  /* Current section: the same dark pill as the schedule's highlighted rows. */
+  .nav-links a[aria-current] {
+    background: var(--nav-ink);
+    color: var(--nav-cream);
+  }
+
+  .home-nav :focus-visible {
+    outline-color: var(--nav-ink);
+  }
+}
+
+@media (max-width: 850px) and (prefers-reduced-motion: no-preference) {
+  .nav-links {
+    transition: opacity 160ms ease, scale 160ms ease, visibility 0s linear 160ms;
+  }
+
+  .home-nav button[aria-expanded="true"] + .nav-links {
+    transition: opacity 160ms ease, scale 160ms ease, visibility 0s;
+  }
+}

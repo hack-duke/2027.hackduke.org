@@ -1,0 +1,47 @@
+/*
+  --u is one Figma pixel. Copy a number from Figma and multiply:
+    left: calc(384 * var(--u));
+    top: calc((1374 - var(--y)) * var(--u));   1374 = y in the full Figma frame
+
+  Do NOT add z-index, transform, opacity, filter, isolation or overflow to
+  .section itself. Any of those traps its layers, and then art can no longer
+  overlap the neighboring section correctly. Put them on elements inside it.
+*/
+.section {
+  --art-w: 1915; /* width of the Figma frame */
+  --view-w: 1915; /* how much of that width is visible */
+  --u: calc(100cqw / var(--view-w));
+  position: relative;
+  height: calc(var(--h) * var(--u));
+}
+
+.section-art {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--art-w) * var(--u) / 2);
+  width: calc(var(--art-w) * var(--u));
+  max-width: none;
+  height: calc(100% + 1px); /* tucks under the next section so no hairline gap shows */
+  pointer-events: none;
+}
+
+/* Layers are shared by the whole page: all bg < all ui < all fg < nav */
+.section-bg {
+  z-index: 0;
+}
+.section-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.section-fg {
+  z-index: 2;
+}
+
+/* Phones: show the middle of the art, larger. Every section uses the same
+   scale, so the joins still line up. Never change --view-w for one section. */
+@media (max-width: 700px) {
+  .section {
+    --view-w: 900;
+  }
+}

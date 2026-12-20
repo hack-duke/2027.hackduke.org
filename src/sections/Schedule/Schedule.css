@@ -1,0 +1,156 @@
+@media (width > 700px) {
+  #schedule {
+    /* Center the schedule below the sticky nav when following its link. */
+    scroll-margin-top: calc(50svh + 22px - var(--h) * var(--u) / 2);
+  }
+}
+
+.schedule-content {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: 59em;
+  display: grid;
+  gap: 2em;
+  /* Palette pulled from the meadow art: forest green from the bushes, cream for the glass. */
+  --schedule-ink: #1f3a26;
+  --schedule-glass: rgb(255 251 236 / 58%);
+  color: var(--schedule-ink);
+  font-size: min(1.5cqw, 2.2svh);
+  line-height: 1.35;
+}
+
+.schedule-content h2 {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin: 0;
+  font-size: 3.45em;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  text-shadow: 0 0.04em 0.3em rgb(255 251 236 / 70%);
+}
+
+.schedule-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  row-gap: 1.3em;
+  padding: 1.4em 0;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 19px;
+  background: var(--schedule-glass);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 0.6em 1.8em rgb(31 58 38 / 18%);
+}
+
+.schedule-group {
+  padding: 0 1.4em;
+}
+
+/* Divider between the two columns: the right-hand blocks draw it. */
+.schedule-group:nth-child(n + 3) {
+  border-left: 1px solid rgb(31 58 38 / 16%);
+}
+
+.schedule-group h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 0.45em;
+  font-size: 1.8em;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.schedule-group h3 span {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: normal;
+  padding: 0.4em 0.85em;
+  background: rgb(31 58 38 / 12%);
+  border-radius: 2em;
+}
+
+.schedule-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.schedule-group li {
+  display: grid;
+  grid-template-columns: 10.75em 1fr;
+  align-items: baseline;
+  gap: 0.45em;
+  padding: 0.35em 0;
+  border-top: 1px solid rgb(31 58 38 / 16%);
+}
+
+.schedule-group .schedule-highlight {
+  margin: 0.18em -0.55em;
+  padding: 0.48em 0.55em;
+  background: var(--schedule-ink);
+  color: #fffbec;
+  font-weight: 700;
+  border-radius: 0.4em;
+}
+
+.schedule-highlight + li {
+  border-color: transparent;
+}
+
+.schedule-group strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.91em;
+}
+
+@media (max-width: 700px) {
+  .schedule-content {
+    width: 92%;
+    gap: 1.15em;
+    font-size: 3.5cqw;
+    /* Phones zoom into the art, so the animals sit right behind the card.
+       A more solid card keeps them from showing through the text. */
+    --schedule-glass: rgb(255 251 236 / 75%);
+  }
+
+  /* Keep the schedule above the foreground art (z-index 2), under the nav (10). */
+  #schedule .section-ui {
+    z-index: 3;
+  }
+
+  .schedule-content h2 {
+    text-shadow:
+      0 0 0.15em rgb(255 251 236 / 90%),
+      0 0 0.5em rgb(255 251 236 / 80%);
+  }
+
+  .schedule-card {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    row-gap: 0.9em;
+    padding: 1em 0;
+  }
+
+  .schedule-group {
+    padding: 0 1em;
+  }
+
+  .schedule-group h3 {
+    font-size: 1.4em;
+    margin-bottom: 0.3em;
+  }
+
+  .schedule-group:nth-child(n + 3) {
+    border-left: none;
+  }
+
+  .schedule-group li {
+    padding: 0.25em 0;
+  }
+}
